@@ -98,6 +98,25 @@ class HashingEmbedder(Embeddings):
         return self.embed_text(text)
 
 
+class SentenceEmbedder(Embeddings):
+    """A sentence-transformers model, for example ``all-MiniLM-L6-v2`` (384 dimensions)."""
+
+    def __init__(self, model: str, dim: int = 384) -> None:
+        from sentence_transformers import SentenceTransformer  # optional dependency
+
+        self.model = SentenceTransformer(model, device="cpu")
+        found = len(self.embed_query("width check"))
+        if found != dim:
+            raise ValueError(f"{model} makes {found}-dimensional vectors; the schema needs {dim}")
+
+    def embed_documents(self, texts: list[str]) -> list[list[float]]:
+        vectors = self.model.encode(texts, normalize_embeddings=True, show_progress_bar=False)
+        return [[float(v) for v in vector] for vector in vectors]
+
+    def embed_query(self, text: str) -> list[float]:
+        return self.embed_documents([text])[0]
+
+
 _embedder: Embeddings | None = None
 
 
@@ -107,7 +126,12 @@ def get_embedder(dim: int | None = None) -> Embeddings:
     if dim is not None:
         return HashingEmbedder(dim=dim)
     if _embedder is None:
-        _embedder = HashingEmbedder(dim=get_settings().embed_dim)
+        settings = get_settings()
+        _embedder = (
+            SentenceEmbedder(settings.embed_model, settings.embed_dim)
+            if settings.embed_model
+            else HashingEmbedder(dim=settings.embed_dim)
+        )
     return _embedder
 
 

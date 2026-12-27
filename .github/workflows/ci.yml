@@ -49,7 +49,9 @@ jobs:
       - name: Test with coverage
         run: pytest -q --cov=src/agentrecall --cov-report=term-missing --cov-fail-under=85
       - name: Run evaluation
-        run: agentrecall eval run --seed 7
+        run: |
+          agentrecall eval run --seed 7
+          python -m agentrecall.eval.real results/real/ci.json
       - name: Upload results
         uses: actions/upload-artifact@v4
         with:

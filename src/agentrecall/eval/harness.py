@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any
 
 import redis as redis_lib
+from langchain_core.callbacks import get_usage_metadata_callback
 from sqlalchemy import text
 from sqlalchemy.engine import Engine
 
@@ -343,6 +344,23 @@ def run_latency(
     }
 
 
+def usage_cost(usage: dict[str, Any], settings: Settings) -> dict[str, Any]:
+    """Add up the token counts the provider reported and price them."""
+    totals = {"input_tokens": 0, "cached_input_tokens": 0, "output_tokens": 0}
+    for counts in usage.values():
+        totals["input_tokens"] += counts["input_tokens"]
+        totals["output_tokens"] += counts["output_tokens"]
+        totals["cached_input_tokens"] += counts.get("input_token_details", {}).get("cache_read", 0)
+    price_in, price_cached, price_out = settings.llm_usd_per_1m
+    cached = totals["cached_input_tokens"]
+    usd = (
+        (totals["input_tokens"] - cached) * price_in
+        + cached * price_cached
+        + totals["output_tokens"] * price_out
+    ) / 1e6
+    return {**totals, "usd": round(usd, 6)}
+
+
 def run_all(
     seed: int = 7,
     write: bool = True,
@@ -357,16 +375,26 @@ def run_all(
     reset_schema(engine)
     client = redis_client or redis_lib.Redis.from_url(settings.redis_url, decode_responses=True)
 
-    task_section = run_multi_session_tasks(engine, settings, client, seed)
-    retrieval, curation, curated_store, candidates = run_retrieval_and_curation(
-        engine, settings, seed
-    )
+    with get_usage_metadata_callback() as ask_usage:
+        task_section = run_multi_session_tasks(engine, settings, client, seed)
+    with get_usage_metadata_callback() as curation_usage:
+        retrieval, curation, curated_store, candidates = run_retrieval_and_curation(
+            engine, settings, seed
+        )
     maintenance = run_maintenance(engine, settings)
     latency = run_latency(task_section, curated_store, candidates, settings)
 
     results = {
         "seed": seed,
         "timestamp": utcnow().isoformat(),
+        "models": {
+            "chat": "stub" if settings.use_stub_llm else settings.llm_model,
+            "embeddings": settings.embed_model or "hashing",
+        },
+        "usage": {
+            "asks": usage_cost(ask_usage.usage_metadata, settings),
+            "curation": usage_cost(curation_usage.usage_metadata, settings),
+        },
         "config": {
             "embed_dim": settings.embed_dim,
             "w_similarity": settings.w_similarity,
