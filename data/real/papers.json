@@ -1,0 +1,56 @@
+[
+ {
+  "id": "PMC12654474",
+  "title": "Impact of Phase Defects on the Aerial Image in High NA Extreme Ultraviolet Lithography",
+  "authors": "He et al.",
+  "journal": "Micromachines",
+  "year": 2025,
+  "doi": "10.3390/mi16111210",
+  "license": "CC BY 4.0"
+ },
+ {
+  "id": "PMC8706712",
+  "title": "Line-Edge Roughness from Extreme Ultraviolet Lithography to Fin-Field-Effect-Transistor: Computational Study",
+  "authors": "Kim et al.",
+  "journal": "Micromachines",
+  "year": 2021,
+  "doi": "10.3390/mi12121493",
+  "license": "CC BY 4.0"
+ },
+ {
+  "id": "PMC12844123",
+  "title": "Comprehensive Investigation of the Commercial ELP-20 Electron-Beam Lithography Resist",
+  "authors": "Qairat et al.",
+  "journal": "Micromachines",
+  "year": 2025,
+  "doi": "10.3390/mi17010004",
+  "license": "CC BY 4.0"
+ },
+ {
+  "id": "PMC6082283",
+  "title": "Comprehensive Simulations for Ultraviolet Lithography Process of Thick SU-8 Photoresist",
+  "authors": "Zhou et al.",
+  "journal": "Micromachines",
+  "year": 2018,
+  "doi": "10.3390/mi9070341",
+  "license": "CC BY 4.0"
+ },
+ {
+  "id": "PMC12447401",
+  "title": "Resolving In Situ Exposure Dynamics in a Chemically Amplified EUV Photoresist Using Table-Top EUV Photoemission Spectroscopy",
+  "authors": "Singh et al.",
+  "journal": "ACS Applied Materials & Interfaces",
+  "year": 2025,
+  "doi": "10.1021/acsami.5c09589",
+  "license": "CC BY 4.0"
+ },
+ {
+  "id": "PMC12843865",
+  "title": "Inverse Lithography Technology (ILT) Under Chip Manufacture Context",
+  "authors": "Meng et al.",
+  "journal": "Micromachines",
+  "year": 2026,
+  "doi": "10.3390/mi17010117",
+  "license": "CC BY 4.0"
+ }
+]

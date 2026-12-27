@@ -15,7 +15,7 @@ from typing import Any
 
 from langchain_core.callbacks import CallbackManagerForLLMRun
 from langchain_core.language_models.chat_models import BaseChatModel
-from langchain_core.messages import AIMessage, BaseMessage
+from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, SystemMessage
 from langchain_core.outputs import ChatGeneration, ChatResult
 
 from agentrecall.config import Settings, get_settings
@@ -28,6 +28,35 @@ INTENTS: tuple[str, ...] = (
     "draft_job_deck",
     "unknown",
 )
+
+NOT_FOUND = "NOT_FOUND"
+
+# What a real model is told. The stub skips system messages and follows the [TASK:...] marker.
+INSTRUCTIONS = {
+    "CLASSIFY": (
+        "Reply with one intent name and nothing else. "
+        "lookup_recipe_parameter: a question about, or a statement of, a recipe value such as "
+        "dose, numerical aperture or focus. "
+        "diagnose_opc_convergence: judge whether an OPC run converged. "
+        "compute_process_window: calculate a process window. "
+        "summarize_prior_session: recap an earlier session. "
+        "draft_job_deck: write a job deck. "
+        "unknown: anything else."
+    ),
+    "SUMMARIZE": (
+        "Summarize the session in at most four sentences. Keep every number with its unit, "
+        "and every stack, layer and tool name. Add nothing that is not in the turns."
+    ),
+    "ADJUDICATE": (
+        "Two memories contradict each other. A is the new one, B is the stored one. Decide "
+        "which one to keep from their confidence, their sources and their dates. Reply with "
+        'JSON only: {"winner": "A" or "B", "reason": "one short sentence"}.'
+    ),
+    "ANSWER": (
+        "Answer the question using only the memories. One or two short sentences, with numbers "
+        "and units as written. If the memories do not contain the answer, reply NOT_FOUND."
+    ),
+}
 
 _TASK_RE = re.compile(r"\[TASK:([A-Z_]+)\]")
 
@@ -186,7 +215,7 @@ class StubChatModel(BaseChatModel):
         run_manager: CallbackManagerForLLMRun | None = None,
         **kwargs: Any,
     ) -> ChatResult:
-        text = _messages_to_text(messages)
+        text = _messages_to_text([m for m in messages if not isinstance(m, SystemMessage)])
         match = _TASK_RE.search(text)
         task = match.group(1) if match else "GENERAL"
         if task == "SUMMARIZE":
@@ -196,6 +225,8 @@ class StubChatModel(BaseChatModel):
         elif task == "CLASSIFY":
             request = text.split("Request:", 1)[-1] if "Request:" in text else text
             content = rule_based_intent(request)
+        elif task == "ANSWER":
+            content = NOT_FOUND  # the stub cannot read
         else:
             content = "StubChatModel: " + " ".join(text.split())[:200]
         return ChatResult(generations=[ChatGeneration(message=AIMessage(content=content))])
@@ -212,39 +243,59 @@ def llm_factory(settings: Settings | None = None) -> BaseChatModel:
             base_url=settings.llm_base_url,
             api_key=settings.llm_api_key,
             temperature=0,
+            extra_body=settings.llm_extra_body,
         )
     return StubChatModel()
 
 
+def run_task(task: str, prompt: str, llm: BaseChatModel | None = None) -> str:
+    """Send one marked task with its instructions and return the reply text."""
+    model = llm or llm_factory()
+    messages = [SystemMessage(INSTRUCTIONS[task]), HumanMessage(f"[TASK:{task}]\n{prompt}")]
+    return str(model.invoke(messages).content).strip()
+
+
+def _json_reply(reply: str) -> dict[str, Any] | None:
+    """Parse a JSON object, also when the model wrapped it in a code block."""
+    start, end = reply.find("{"), reply.rfind("}")
+    try:
+        parsed = json.loads(reply[start : end + 1])
+    except json.JSONDecodeError:
+        return None
+    return parsed if isinstance(parsed, dict) else None
+
+
 def classify_intent(request: str, llm: BaseChatModel | None = None) -> str:
     """Classify a natural-language request into one of ``INTENTS`` via the chat model."""
-    model = llm or llm_factory()
     prompt = (
-        "[TASK:CLASSIFY]\n"
         "Classify the engineering request into exactly one intent from: "
         + ", ".join(INTENTS)
         + f".\nRequest: {request}"
     )
-    response = model.invoke(prompt)
-    intent = str(response.content).strip().splitlines()[0].strip()
+    reply = run_task("CLASSIFY", prompt, llm)
+    intent = reply.splitlines()[0].strip(" `.\"'") if reply else "unknown"
     return intent if intent in INTENTS else "unknown"
 
 
 def summarize_turns(turns: list[dict[str, Any]], llm: BaseChatModel | None = None) -> str:
     """Summarize a list of role/text turns deterministically through the chat model."""
-    model = llm or llm_factory()
     lines = "\n".join(f"{t.get('role', 'user')}: {t.get('text', '')}" for t in turns)
-    response = model.invoke(f"[TASK:SUMMARIZE]\n{lines}")
-    return str(response.content).strip()
+    return run_task("SUMMARIZE", lines, llm)
+
+
+def answer_from_memories(
+    question: str, memories: list[str], llm: BaseChatModel | None = None
+) -> str | None:
+    """Answer a question from memory texts, or return ``None`` when they do not hold it."""
+    lines = "\n".join(f"- {memory}" for memory in memories)
+    reply = run_task("ANSWER", f"Memories:\n{lines}\n\nQuestion: {question}", llm)
+    return None if not reply or NOT_FOUND in reply else reply
 
 
 def adjudicate(a: dict[str, Any], b: dict[str, Any], llm: BaseChatModel | None = None) -> dict:
     """Ask the model to pick the winning version of a contradictory pair."""
-    model = llm or llm_factory()
-    prompt = "[TASK:ADJUDICATE]\n" + json.dumps({"a": a, "b": b}, default=str, sort_keys=True)
-    response = model.invoke(prompt)
-    try:
-        parsed = json.loads(str(response.content))
-    except json.JSONDecodeError:
-        parsed = {"winner": "A", "reason": "unparseable adjudication; defaulted to A"}
+    prompt = json.dumps({"a": a, "b": b}, default=str, sort_keys=True)
+    parsed = _json_reply(run_task("ADJUDICATE", prompt, llm))
+    if parsed is None or parsed.get("winner") not in ("A", "B"):
+        return {"winner": "A", "reason": "unparseable adjudication; defaulted to A"}
     return parsed

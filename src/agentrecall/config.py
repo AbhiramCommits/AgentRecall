@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -18,8 +20,9 @@ class Settings(BaseSettings):
     pg_dsn: str = "postgresql+psycopg://agentrecall:agentrecall@localhost:5433/agentrecall"
     redis_url: str = "redis://localhost:6380/0"
 
-    # Embedding space. The local HashingEmbedder always produces this dimension.
+    # Embedding space. HashingEmbedder is used unless a sentence-transformers model is named.
     embed_dim: int = 384
+    embed_model: str | None = None
 
     # Retrieval score weights.
     w_similarity: float = 0.6
@@ -45,6 +48,11 @@ class Settings(BaseSettings):
     llm_base_url: str | None = None
     llm_model: str = "gpt-4o-mini"
     llm_api_key: str = "not-needed"
+    # JSON merged into each request, for options only some servers have.
+    llm_extra_body: dict[str, Any] | None = None
+
+    # Price per million tokens: input, cached input, output. Used for the evaluation's cost.
+    llm_usd_per_1m: tuple[float, float, float] = (0.0, 0.0, 0.0)
 
     @property
     def weights_sum(self) -> float:

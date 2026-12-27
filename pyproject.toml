@@ -30,6 +30,7 @@ dev = [
 ]
 llm = [
     "langchain-openai>=0.2",
+    "sentence-transformers>=5.0",
 ]
 
 [project.scripts]

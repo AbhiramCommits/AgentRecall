@@ -15,7 +15,7 @@ from agentrecall.agent.tools import INTENT_TO_TOOL, TOOLS, ToolSpec
 from agentrecall.config import Settings, get_settings
 from agentrecall.curation.pipeline import CurationPipeline
 from agentrecall.curation.synonyms import normalize_text
-from agentrecall.llm import classify_intent, llm_factory
+from agentrecall.llm import StubChatModel, answer_from_memories, classify_intent, llm_factory
 from agentrecall.memory.store import MemoryStore
 from agentrecall.models import (
     EntryStatus,
@@ -269,17 +269,18 @@ class AgentGraph:
             for hit in state.get("memory_hits", [])
         ]
 
+        written = self._answer_question(state, intent, hits)
         if tool_name is None:
-            plan = "clarify"
+            plan = "clarify" if written is None else "answer_from_memory"
             missing: list[str] = []
             memory_answer = None
         else:
             memory_answer = (
                 _best_memory_answer(intent, hits, slots)
-                if state.get("memory_enabled", True)
+                if state.get("memory_enabled", True) and not self._model_reads(intent)
                 else None
             )
-            if memory_answer is not None:
+            if memory_answer is not None or written is not None:
                 plan = "answer_from_memory"
                 missing = []
             else:
@@ -308,8 +309,8 @@ class AgentGraph:
             "plan": plan,
             "steps": [*state.get("steps", []), step],
         }
-        if memory_answer is not None:
-            updates["answer"] = memory_answer.text
+        if written is not None or memory_answer is not None:
+            updates["answer"] = written or memory_answer.text
             updates["chosen_tool"] = None
             updates["outcome"] = "answered_from_memory"
         elif plan == "clarify":
@@ -321,6 +322,22 @@ class AgentGraph:
             updates["chosen_tool"] = None
             updates["outcome"] = "clarification"
         return updates
+
+    def _model_reads(self, intent: str) -> bool:
+        """A real model answers lookups itself, so its "not found" is final."""
+        return intent == "lookup_recipe_parameter" and not isinstance(self.llm, StubChatModel)
+
+    def _answer_question(
+        self, state: AgentState, intent: str, hits: list[MemoryHit]
+    ) -> str | None:
+        """Let the model answer a question from the recalled memories. The stub never does."""
+        if intent not in ("lookup_recipe_parameter", "unknown"):
+            return None
+        if state.get("recall_loops", 0) > 1:  # already asked with these memories
+            return None
+        if not hits or extract_durable_fact(state["request"]) is not None:
+            return None
+        return answer_from_memories(state["request"], [hit.text for hit in hits], self.llm)
 
     def route_tool_node(self, state: AgentState) -> AgentState:
         if state.get("plan") == "recall_again":

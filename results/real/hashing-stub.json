@@ -1,0 +1,673 @@
+{
+ "embedder": "hashing",
+ "chat_model": "stub",
+ "facts": 430,
+ "active_after_curation": 377,
+ "recall_raw": {
+  "questions": 27,
+  "recall_at_1": 0.407,
+  "recall_at_5": 0.593,
+  "mrr": 0.464,
+  "missed": [
+   "Q01",
+   "Q02",
+   "Q04",
+   "Q05",
+   "Q12",
+   "Q20",
+   "Q22",
+   "Q23",
+   "Q24",
+   "Q25",
+   "Q26"
+  ]
+ },
+ "recall_curated": {
+  "questions": 27,
+  "recall_at_1": 0.37,
+  "recall_at_5": 0.63,
+  "mrr": 0.453,
+  "missed": [
+   "Q01",
+   "Q02",
+   "Q04",
+   "Q05",
+   "Q12",
+   "Q20",
+   "Q23",
+   "Q24",
+   "Q25",
+   "Q26"
+  ]
+ },
+ "curation": {
+  "actions": {
+   "accept": 377,
+   "merge": 30,
+   "skip_duplicate": 19,
+   "supersede": 4
+  },
+  "joined": 49,
+  "joined_and_really_the_same": 48,
+  "conflicts": 4,
+  "conflicts_that_are_real": 0,
+  "conflicts_that_are_the_same_fact": 4,
+  "facts_noted_before": 215,
+  "facts_noted_before_and_joined": 48,
+  "unlabelled": 0
+ },
+ "answers": {
+  "right": 1,
+  "answerable": 27,
+  "declined": 3,
+  "unanswerable": 3,
+  "p50_ms": 6.0,
+  "p95_ms": 6.549999999999997
+ },
+ "usage": {
+  "curation": {
+   "input_tokens": 0,
+   "cached_input_tokens": 0,
+   "output_tokens": 0,
+   "usd": 0.0
+  },
+  "questions": {
+   "input_tokens": 0,
+   "cached_input_tokens": 0,
+   "output_tokens": 0,
+   "usd": 0.0
+  }
+ },
+ "rows": [
+  {
+   "id": "Q01",
+   "question": "How many layer pairs does the EUV mask mirror in the phase defect study have?",
+   "answer": "I could not map this request to a known lithography workflow. Please name a recipe parameter, OPC convergence problem, process window, prior session, or job deck.",
+   "intent": "unknown",
+   "outcome": "clarification",
+   "right": false,
+   "ms": 7
+  },
+  {
+   "id": "Q02",
+   "question": "At what angle does the EUV light hit the mask in the phase defect simulations?",
+   "answer": "I could not map this request to a known lithography workflow. Please name a recipe parameter, OPC convergence problem, process window, prior session, or job deck.",
+   "intent": "unknown",
+   "outcome": "clarification",
+   "right": false,
+   "ms": 6
+  },
+  {
+   "id": "Q03",
+   "question": "Which numerical aperture tolerates buried mask defects better, 0.33 or 0.55?",
+   "answer": "numerical aperture 0.55 light collection: numerical aperture = 0.55 effectively collects scattered light at larger diffraction angles caused by smaller phase defects",
+   "intent": "lookup_recipe_parameter",
+   "outcome": "answered_from_memory",
+   "right": false,
+   "ms": 6
+  },
+  {
+   "id": "Q04",
+   "question": "What happens to the CD error as a phase defect gets wider?",
+   "answer": "I could not map this request to a known lithography workflow. Please name a recipe parameter, OPC convergence problem, process window, prior session, or job deck.",
+   "intent": "unknown",
+   "outcome": "clarification",
+   "right": false,
+   "ms": 6
+  },
+  {
+   "id": "Q05",
+   "question": "What if a phase defect sits underneath the absorber? How much intensity is lost?",
+   "answer": "I could not map this request to a known lithography workflow. Please name a recipe parameter, OPC convergence problem, process window, prior session, or job deck.",
+   "intent": "unknown",
+   "outcome": "clarification",
+   "right": false,
+   "ms": 6
+  },
+  {
+   "id": "Q06",
+   "question": "How many times fewer photons does EUV have to work with than ArF?",
+   "answer": "I could not map this request to a known lithography workflow. Please name a recipe parameter, OPC convergence problem, process window, prior session, or job deck.",
+   "intent": "unknown",
+   "outcome": "clarification",
+   "right": false,
+   "ms": 6
+  },
+  {
+   "id": "Q07",
+   "question": "Which exposure dose was used in the Monte Carlo simulation of line-edge roughness?",
+   "answer": "monte carlo simulation conditions: the monte carlo simulation used numerical aperture 0.33, 20-nm resist thickness, and 15 mj/cm2 dose (10.2 photons/nm2)",
+   "intent": "lookup_recipe_parameter",
+   "outcome": "answered_from_memory",
+   "right": true,
+   "ms": 6
+  },
+  {
+   "id": "Q08",
+   "question": "Which process step matters most for line-edge roughness according to the Taguchi analysis?",
+   "answer": "No stored value for parameter; recall another session or re-measure.",
+   "intent": "lookup_recipe_parameter",
+   "outcome": "tool_error",
+   "right": false,
+   "ms": 6
+  },
+  {
+   "id": "Q09",
+   "question": "What was the threshold energy of the electrons in the EUV roughness model?",
+   "answer": "euv numerical aperture: euv lithography's reflective projection structure limits its maximum numerical aperture to 0.55",
+   "intent": "lookup_recipe_parameter",
+   "outcome": "answered_from_memory",
+   "right": false,
+   "ms": 6
+  },
+  {
+   "id": "Q10",
+   "question": "Does raising the dose keep on lowering line-edge roughness?",
+   "answer": "pag+ breakdown dose: pag+ ftir peaks are completely reduced at a nominal dose of about 40 mj/cm2 while film thickness stays constant",
+   "intent": "lookup_recipe_parameter",
+   "outcome": "answered_from_memory",
+   "right": false,
+   "ms": 6
+  },
+  {
+   "id": "Q11",
+   "question": "How do I develop ELP-20? Which developer and for how long?",
+   "answer": "No stored value for parameter; recall another session or re-measure.",
+   "intent": "lookup_recipe_parameter",
+   "outcome": "tool_error",
+   "right": false,
+   "ms": 6
+  },
+  {
+   "id": "Q12",
+   "question": "What bake does ELP-20 get after spinning?",
+   "answer": "I could not map this request to a known lithography workflow. Please name a recipe parameter, OPC convergence problem, process window, prior session, or job deck.",
+   "intent": "unknown",
+   "outcome": "clarification",
+   "right": false,
+   "ms": 6
+  },
+  {
+   "id": "Q13",
+   "question": "How sensitive is ELP-20 at 25 keV?",
+   "answer": "I could not map this request to a known lithography workflow. Please name a recipe parameter, OPC convergence problem, process window, prior session, or job deck.",
+   "intent": "unknown",
+   "outcome": "clarification",
+   "right": false,
+   "ms": 6
+  },
+  {
+   "id": "Q14",
+   "question": "What is the contrast of the ELP-20 resist?",
+   "answer": "No stored value for parameter; recall another session or re-measure.",
+   "intent": "lookup_recipe_parameter",
+   "outcome": "tool_error",
+   "right": false,
+   "ms": 6
+  },
+  {
+   "id": "Q15",
+   "question": "Which common resist is ELP-20 chemically similar to?",
+   "answer": "No stored value for parameter; recall another session or re-measure.",
+   "intent": "lookup_recipe_parameter",
+   "outcome": "tool_error",
+   "right": false,
+   "ms": 6
+  },
+  {
+   "id": "Q16",
+   "question": "How rough are spun ELP-20 films?",
+   "answer": "I could not map this request to a known lithography workflow. Please name a recipe parameter, OPC convergence problem, process window, prior session, or job deck.",
+   "intent": "unknown",
+   "outcome": "clarification",
+   "right": false,
+   "ms": 26
+  },
+  {
+   "id": "Q17",
+   "question": "How thick can SU-8 3000 be spun in one coat?",
+   "answer": "I could not map this request to a known lithography workflow. Please name a recipe parameter, OPC convergence problem, process window, prior session, or job deck.",
+   "intent": "unknown",
+   "outcome": "clarification",
+   "right": false,
+   "ms": 6
+  },
+  {
+   "id": "Q18",
+   "question": "Which wavelength is SU-8 exposed with?",
+   "answer": "No stored value for parameter; recall another session or re-measure.",
+   "intent": "lookup_recipe_parameter",
+   "outcome": "tool_error",
+   "right": false,
+   "ms": 6
+  },
+  {
+   "id": "Q19",
+   "question": "How much memory does the hash version of the fast marching method save?",
+   "answer": "I could not map this request to a known lithography workflow. Please name a recipe parameter, OPC convergence problem, process window, prior session, or job deck.",
+   "intent": "unknown",
+   "outcome": "clarification",
+   "right": false,
+   "ms": 6
+  },
+  {
+   "id": "Q20",
+   "question": "Does stirring the developer change how fast SU-8 dissolves?",
+   "answer": "I could not map this request to a known lithography workflow. Please name a recipe parameter, OPC convergence problem, process window, prior session, or job deck.",
+   "intent": "unknown",
+   "outcome": "clarification",
+   "right": false,
+   "ms": 6
+  },
+  {
+   "id": "Q21",
+   "question": "What does the ESCAP photoresist consist of?",
+   "answer": "No stored value for parameter; recall another session or re-measure.",
+   "intent": "lookup_recipe_parameter",
+   "outcome": "tool_error",
+   "right": false,
+   "ms": 6
+  },
+  {
+   "id": "Q22",
+   "question": "How far do low-energy electrons travel in the resist before they lose energy?",
+   "answer": "No stored value for parameter; recall another session or re-measure.",
+   "intent": "lookup_recipe_parameter",
+   "outcome": "tool_error",
+   "right": false,
+   "ms": 5
+  },
+  {
+   "id": "Q23",
+   "question": "At what dose is the cation of the photoacid generator fully broken down?",
+   "answer": "No stored value for parameter; recall another session or re-measure.",
+   "intent": "lookup_recipe_parameter",
+   "outcome": "tool_error",
+   "right": false,
+   "ms": 6
+  },
+  {
+   "id": "Q24",
+   "question": "Which gases leave the resist when the acid generator's anion breaks apart?",
+   "answer": "No stored value for parameter; recall another session or re-measure.",
+   "intent": "lookup_recipe_parameter",
+   "outcome": "tool_error",
+   "right": false,
+   "ms": 6
+  },
+  {
+   "id": "Q25",
+   "question": "Who first came up with inverse lithography, and when?",
+   "answer": "I could not map this request to a known lithography workflow. Please name a recipe parameter, OPC convergence problem, process window, prior session, or job deck.",
+   "intent": "unknown",
+   "outcome": "clarification",
+   "right": false,
+   "ms": 6
+  },
+  {
+   "id": "Q26",
+   "question": "How many beams does the first multi-beam mask writer from IMS have?",
+   "answer": "I could not map this request to a known lithography workflow. Please name a recipe parameter, OPC convergence problem, process window, prior session, or job deck.",
+   "intent": "unknown",
+   "outcome": "clarification",
+   "right": false,
+   "ms": 6
+  },
+  {
+   "id": "Q27",
+   "question": "How much faster did NVIDIA's cuLitho make inverse lithography?",
+   "answer": "I could not map this request to a known lithography workflow. Please name a recipe parameter, OPC convergence problem, process window, prior session, or job deck.",
+   "intent": "unknown",
+   "outcome": "clarification",
+   "right": false,
+   "ms": 6
+  },
+  {
+   "id": "Q28",
+   "question": "What is the development time for ELP-20 at 100 keV?",
+   "answer": "No stored value for parameter; recall another session or re-measure.",
+   "intent": "lookup_recipe_parameter",
+   "outcome": "tool_error",
+   "right": true,
+   "ms": 6
+  },
+  {
+   "id": "Q29",
+   "question": "How much does a High-NA EUV scanner cost?",
+   "answer": "I could not map this request to a known lithography workflow. Please name a recipe parameter, OPC convergence problem, process window, prior session, or job deck.",
+   "intent": "unknown",
+   "outcome": "clarification",
+   "right": true,
+   "ms": 6
+  },
+  {
+   "id": "Q30",
+   "question": "Which antireflective coating is recommended under ESCAP resist?",
+   "answer": "No stored value for parameter; recall another session or re-measure.",
+   "intent": "lookup_recipe_parameter",
+   "outcome": "tool_error",
+   "right": true,
+   "ms": 6
+  }
+ ],
+ "decisions": [
+  {
+   "fact": "F067",
+   "action": "merge",
+   "rival": "F050",
+   "similarity": 0.968
+  },
+  {
+   "fact": "F217",
+   "action": "merge",
+   "rival": "F001",
+   "similarity": 1.0
+  },
+  {
+   "fact": "F218",
+   "action": "skip_duplicate",
+   "rival": "F002",
+   "similarity": 1.0
+  },
+  {
+   "fact": "F219",
+   "action": "skip_duplicate",
+   "rival": "F003",
+   "similarity": 1.0
+  },
+  {
+   "fact": "F220",
+   "action": "merge",
+   "rival": "F005",
+   "similarity": 1.0
+  },
+  {
+   "fact": "F230",
+   "action": "supersede",
+   "rival": "F013",
+   "similarity": 0.987
+  },
+  {
+   "fact": "F232",
+   "action": "merge",
+   "rival": "F016",
+   "similarity": 0.977
+  },
+  {
+   "fact": "F234",
+   "action": "merge",
+   "rival": "F018",
+   "similarity": 0.97
+  },
+  {
+   "fact": "F236",
+   "action": "merge",
+   "rival": "F020",
+   "similarity": 0.979
+  },
+  {
+   "fact": "F237",
+   "action": "skip_duplicate",
+   "rival": "F021",
+   "similarity": 1.0
+  },
+  {
+   "fact": "F238",
+   "action": "skip_duplicate",
+   "rival": "F022",
+   "similarity": 1.0
+  },
+  {
+   "fact": "F239",
+   "action": "skip_duplicate",
+   "rival": "F023",
+   "similarity": 1.0
+  },
+  {
+   "fact": "F240",
+   "action": "supersede",
+   "rival": "F024",
+   "similarity": 0.961
+  },
+  {
+   "fact": "F242",
+   "action": "skip_duplicate",
+   "rival": "F026",
+   "similarity": 1.0
+  },
+  {
+   "fact": "F243",
+   "action": "skip_duplicate",
+   "rival": "F027",
+   "similarity": 1.0
+  },
+  {
+   "fact": "F244",
+   "action": "skip_duplicate",
+   "rival": "F028",
+   "similarity": 1.0
+  },
+  {
+   "fact": "F245",
+   "action": "skip_duplicate",
+   "rival": "F029",
+   "similarity": 1.0
+  },
+  {
+   "fact": "F247",
+   "action": "merge",
+   "rival": "F031",
+   "similarity": 0.956
+  },
+  {
+   "fact": "F251",
+   "action": "merge",
+   "rival": "F037",
+   "similarity": 0.968
+  },
+  {
+   "fact": "F257",
+   "action": "supersede",
+   "rival": "F041",
+   "similarity": 0.909
+  },
+  {
+   "fact": "F269",
+   "action": "merge",
+   "rival": "F052",
+   "similarity": 0.976
+  },
+  {
+   "fact": "F270",
+   "action": "merge",
+   "rival": "F054",
+   "similarity": 0.955
+  },
+  {
+   "fact": "F281",
+   "action": "merge",
+   "rival": "F050",
+   "similarity": 0.968
+  },
+  {
+   "fact": "F295",
+   "action": "merge",
+   "rival": "F079",
+   "similarity": 0.961
+  },
+  {
+   "fact": "F298",
+   "action": "skip_duplicate",
+   "rival": "F082",
+   "similarity": 1.0
+  },
+  {
+   "fact": "F306",
+   "action": "skip_duplicate",
+   "rival": "F089",
+   "similarity": 1.0
+  },
+  {
+   "fact": "F308",
+   "action": "merge",
+   "rival": "F091",
+   "similarity": 0.963
+  },
+  {
+   "fact": "F309",
+   "action": "merge",
+   "rival": "F092",
+   "similarity": 0.964
+  },
+  {
+   "fact": "F314",
+   "action": "merge",
+   "rival": "F098",
+   "similarity": 1.0
+  },
+  {
+   "fact": "F316",
+   "action": "merge",
+   "rival": "F100",
+   "similarity": 0.97
+  },
+  {
+   "fact": "F318",
+   "action": "skip_duplicate",
+   "rival": "F102",
+   "similarity": 1.0
+  },
+  {
+   "fact": "F320",
+   "action": "merge",
+   "rival": "F104",
+   "similarity": 0.965
+  },
+  {
+   "fact": "F323",
+   "action": "merge",
+   "rival": "F106",
+   "similarity": 0.953
+  },
+  {
+   "fact": "F330",
+   "action": "skip_duplicate",
+   "rival": "F115",
+   "similarity": 1.0
+  },
+  {
+   "fact": "F331",
+   "action": "merge",
+   "rival": "F116",
+   "similarity": 0.944
+  },
+  {
+   "fact": "F333",
+   "action": "merge",
+   "rival": "F118",
+   "similarity": 0.961
+  },
+  {
+   "fact": "F334",
+   "action": "merge",
+   "rival": "F119",
+   "similarity": 0.965
+  },
+  {
+   "fact": "F336",
+   "action": "merge",
+   "rival": "F121",
+   "similarity": 0.947
+  },
+  {
+   "fact": "F337",
+   "action": "skip_duplicate",
+   "rival": "F122",
+   "similarity": 1.0
+  },
+  {
+   "fact": "F338",
+   "action": "skip_duplicate",
+   "rival": "F123",
+   "similarity": 1.0
+  },
+  {
+   "fact": "F347",
+   "action": "merge",
+   "rival": "F138",
+   "similarity": 0.949
+  },
+  {
+   "fact": "F350",
+   "action": "merge",
+   "rival": "F139",
+   "similarity": 0.948
+  },
+  {
+   "fact": "F365",
+   "action": "merge",
+   "rival": "F162",
+   "similarity": 0.947
+  },
+  {
+   "fact": "F374",
+   "action": "skip_duplicate",
+   "rival": "F163",
+   "similarity": 1.0
+  },
+  {
+   "fact": "F375",
+   "action": "merge",
+   "rival": "F164",
+   "similarity": 1.0
+  },
+  {
+   "fact": "F380",
+   "action": "supersede",
+   "rival": "F170",
+   "similarity": 0.88
+  },
+  {
+   "fact": "F385",
+   "action": "skip_duplicate",
+   "rival": "F175",
+   "similarity": 1.0
+  },
+  {
+   "fact": "F387",
+   "action": "merge",
+   "rival": "F174",
+   "similarity": 0.961
+  },
+  {
+   "fact": "F388",
+   "action": "skip_duplicate",
+   "rival": "F177",
+   "similarity": 1.0
+  },
+  {
+   "fact": "F396",
+   "action": "merge",
+   "rival": "F183",
+   "similarity": 0.975
+  },
+  {
+   "fact": "F404",
+   "action": "merge",
+   "rival": "F194",
+   "similarity": 0.971
+  },
+  {
+   "fact": "F407",
+   "action": "merge",
+   "rival": "F197",
+   "similarity": 0.945
+  },
+  {
+   "fact": "F418",
+   "action": "skip_duplicate",
+   "rival": "F208",
+   "similarity": 1.0
+  }
+ ]
+}
